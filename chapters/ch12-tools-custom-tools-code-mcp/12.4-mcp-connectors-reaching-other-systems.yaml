@@ -1,0 +1,6 @@
+# Snowflake Cortex AI & Agents (Jan 2027 Edition) · Chapter 12 · Section 12.4 MCP connectors: reaching other systems
+# Listing as printed in the book. See ERRATA.md for any corrections.
+
+mcp_servers:
+  - server_spec:
+      name: "AI_DB.AGENTS.JIRA_MCP"

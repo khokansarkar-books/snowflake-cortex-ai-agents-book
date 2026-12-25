@@ -1,0 +1,21 @@
+review_id,review_text,true_topic
+1,The TV arrived with a cracked screen and I want a replacement.,product quality
+2,Delivery was four days late and nobody called.,delivery
+3,My refund for the returned TV has not arrived after two weeks.,returns and refunds
+4,Rice is good but the price keeps going up.,price
+5,Staff were rude when I asked about exchanges.,store experience
+6,Zip on the jacket broke on the third day.,product quality
+7,The parcel arrived open and an earbud was missing.,delivery
+8,Queue at the billing counter was very long.,store experience
+9,"I want to send back the shoes, how do I get my money back?",returns and refunds
+10,Great discount during the Diwali sale.,price
+11,Washing machine stops mid-cycle with error E4.,product quality
+12,Saree took ten days to arrive instead of three.,delivery
+13,The store was clean and the staff were helpful.,store experience
+14,The speaker is too expensive for what it does.,price
+15,"Exchange for a bigger size took one visit, easy.",returns and refunds
+16,I like the colour of the bedsheet.,other
+17,Do you sell gift cards?,other
+18,Cookware coating peeled after a few uses.,product quality
+19,Fridge delivered on the promised date.,delivery
+20,"Refund was credited within three days, thank you.",returns and refunds

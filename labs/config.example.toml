@@ -1,0 +1,20 @@
+# Copy this file to config.toml (which Git ignores) and edit it.
+
+[connection]
+# A named connection from ~/.snowflake/connections.toml (the Snowflake CLI's file).
+# The user needs to be able to use ACCOUNTADMIN for ch00_setup.sql.
+name = "default"
+
+[models]
+# Use model names your account offers: run SHOW CORTEX BASE MODELS IN DATABASE SNOWFLAKE.
+# Without cross-region inference, pick models hosted in your account's region (Section 2.3).
+small = "llama3.1-8b"          # cheap model for high-volume tagging
+mid = "llama3.1-70b"           # stronger model for _V2 and model comparison
+frontier = "claude-sonnet-4-5" # strongest model, used sparingly (routing, optimisation)
+
+[labs]
+# Only used with --admin. A TEST user that Chapters 15-17 may change (default role,
+# session policy, CoCo limits). Leave empty to skip those steps. Never your own user.
+demo_user = ""
+# Daily CoCo credit limit per user that Example 16.1 sets for the account (with --admin)
+coco_daily_credits = 5

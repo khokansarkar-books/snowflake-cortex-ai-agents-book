@@ -1,0 +1,7 @@
+labs/config.toml
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.env
+.DS_Store

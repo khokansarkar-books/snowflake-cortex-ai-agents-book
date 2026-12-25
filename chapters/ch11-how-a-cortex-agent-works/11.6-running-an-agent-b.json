@@ -1,0 +1,7 @@
+{
+  "thread_id": "<thread id>",
+  "parent_message_id": 0,
+  "messages": [
+    {"role": "user", "content": [{"type": "text", "text": "How did my store do last week?"}]}
+  ]
+}

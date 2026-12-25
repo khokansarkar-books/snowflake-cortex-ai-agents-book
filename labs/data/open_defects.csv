@@ -1,0 +1,4 @@
+defect_id,product_id,defect_description,opened_on
+DF-2026-041,5502,Pressure cooker safety valve or whistle fails and steam leaks,2026-11-28
+DF-2026-043,5503,Mixer grinder jar lid does not lock; motor overheats,2026-12-02
+DF-2026-047,5005,Power bank battery swells after overnight charging,2026-12-09

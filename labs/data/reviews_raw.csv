@@ -1,0 +1,41 @@
+review_id,store_id,product_id,days_ago,review_text
+1,118,5001,1,"The TV arrived with a cracked screen. The box looked fine, so it must have happened before packing. I want a replacement."
+2,118,5003,2,Earbuds sound great and the battery lasts all day. Good value for the price.
+3,204,5101,3,Delivery was four days late and nobody called to explain. The fridge itself works well.
+4,204,5204,1,"Beautiful saree, exactly like the photo. The staff at Indiranagar helped me choose the colour."
+5,101,5104,4,AC was installed on time but it makes a rattling noise at night. Possible loose part in the outdoor unit.
+6,101,5203,5,Jeans are too tight at the waist even though I ordered my usual size.
+7,305,5502,2,"प्रेशर कुकर की सीटी दूसरे दिन ही टूट गई। सेफ्टी वाल्व से भाप लीक हो रही है, यह खतरनाक लगता है।"
+8,305,5404,3,Gift box was missing two of the dry fruit packets listed on the label.
+9,212,5302,6,Leather shoes look smart but the sole started peeling after two weeks.
+10,212,5401,1,"Rice quality is good, but the price went up again this month."
+11,219,5105,2,Washing machine stopped mid-cycle twice in the first week and showed error E4.
+12,219,5001,6,Very happy with the TV picture quality. Setup was easy.
+13,126,5103,3,Water purifier was delivered without the wall mounting kit.
+14,126,5201,4,Received a red kurta instead of the indigo one I ordered.
+15,131,5503,1,Mixer grinder jar lid does not lock properly and powder leaks out while grinding. The motor gets very hot.
+16,131,5301,7,"Comfortable running shoes, good grip. Would buy again."
+17,108,5002,2,I returned the 55-inch TV two weeks ago and the refund still has not reached my account.
+18,108,5205,5,Jacket is warm but the zip broke on the third day.
+19,0,5003,1,"Ordered online, package arrived open and one earbud was missing."
+20,0,5501,2,Cookware coating started coming off after a few uses. Not as described.
+21,0,5005,3,Power bank swelled up after charging overnight. I stopped using it immediately.
+22,0,5202,4,Shirt fits well and the linen feels premium. Fast delivery.
+23,311,5102,2,Fridge door seal is loose and the cooling is weak in the bottom section.
+24,311,5403,3,Tea is fresh and strong. Good price during the offer.
+25,322,5303,1,Sandals are comfortable but the size chart is wrong; I had to exchange for one size up.
+26,322,5504,5,Bedsheet colour faded after the first wash.
+27,118,5104,8,Installation team came on time and was very professional.
+28,204,5003,9,La entrega fue rápida pero los auriculares no se conectan al teléfono.
+29,101,5101,10,Store staff were rude when I asked about the exchange policy.
+30,212,5004,11,Speaker volume is low compared to the old model. Expected more for the price.
+31,219,5203,12,Jeans length is perfect and the fabric is soft.
+32,305,5001,13,Remote control was missing from the TV box.
+33,126,5502,14,Cooker lid gasket is too loose and steam escapes from the side.
+34,131,5101,15,Fridge was delivered on the promised date and the delivery staff installed it.
+35,0,5204,16,Saree is lovely but delivery took ten days instead of three.
+36,108,5301,18,Shoes are fine but the store had no other colours in stock.
+37,311,5105,20,Washing machine drum makes a loud banging noise during spin.
+38,322,5401,22,Rice bag was torn at the bottom when I opened the delivery box.
+39,118,5202,25,Billing counter queue was very long on Saturday evening.
+40,204,5503,27,"Mixer works well, strong motor, good for idli batter."

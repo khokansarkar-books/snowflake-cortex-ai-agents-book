@@ -1,0 +1,240 @@
+-- Snowflake Cortex AI & Agents · Lab setup
+-- Creates the roles, databases, warehouse, stages and Meridian sample data that the
+-- chapter labs use. Run it once, with a user that can use ACCOUNTADMIN
+-- (a 30-day trial account works).
+--
+-- Run with:  python labs/run_all.py --only 00
+--
+-- This script does NOT take Cortex away from PUBLIC. That step changes access for
+-- every user in the account, so it lives in ch03 and only runs with --admin.
+--
+-- {{DATA_DIR}} is filled in by run_all.py with the path to labs/data.
+
+USE ROLE ACCOUNTADMIN;
+SET lab_user = CURRENT_USER();
+
+-- ---------------------------------------------------------------------------
+-- 1. Roles (Section 3.1). The business roles are used by the grant examples.
+-- ---------------------------------------------------------------------------
+CREATE ROLE IF NOT EXISTS AI_PLATFORM_ADMIN;
+CREATE ROLE IF NOT EXISTS AI_DEVELOPER;
+CREATE ROLE IF NOT EXISTS AI_PIPELINE_SVC;
+CREATE ROLE IF NOT EXISTS AI_CONSUMER;
+CREATE ROLE IF NOT EXISTS STORE_MANAGER;
+CREATE ROLE IF NOT EXISTS REGIONAL_MANAGER;
+CREATE ROLE IF NOT EXISTS STORE_STAFF;
+CREATE ROLE IF NOT EXISTS CONTACT_CENTRE;
+CREATE ROLE IF NOT EXISTS HR_TEAM;
+CREATE ROLE IF NOT EXISTS SUPPLY_PLANNER;
+CREATE ROLE IF NOT EXISTS REPLEN_EXECUTOR_SVC;
+CREATE ROLE IF NOT EXISTS FINANCE_ANALYST;
+
+GRANT ROLE AI_DEVELOPER      TO ROLE AI_PLATFORM_ADMIN;
+GRANT ROLE AI_PLATFORM_ADMIN TO ROLE SYSADMIN;
+GRANT ROLE AI_PIPELINE_SVC   TO ROLE SYSADMIN;
+GRANT ROLE AI_CONSUMER       TO ROLE SYSADMIN;
+GRANT ROLE STORE_MANAGER     TO ROLE SYSADMIN;
+GRANT ROLE REGIONAL_MANAGER  TO ROLE SYSADMIN;
+GRANT ROLE STORE_STAFF       TO ROLE SYSADMIN;
+GRANT ROLE CONTACT_CENTRE    TO ROLE SYSADMIN;
+GRANT ROLE HR_TEAM           TO ROLE SYSADMIN;
+GRANT ROLE SUPPLY_PLANNER    TO ROLE SYSADMIN;
+GRANT ROLE REPLEN_EXECUTOR_SVC TO ROLE SYSADMIN;
+GRANT ROLE FINANCE_ANALYST   TO ROLE SYSADMIN;
+
+-- You run the labs as AI_PLATFORM_ADMIN, which holds AI_DEVELOPER
+GRANT ROLE AI_PLATFORM_ADMIN TO USER IDENTIFIER($lab_user);
+
+-- Cortex access for builders and pipelines (Section 3.2, steps 4 and 5)
+GRANT USE AI FUNCTIONS ON ACCOUNT TO ROLE AI_DEVELOPER;
+GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE AI_DEVELOPER;
+GRANT USE AI FUNCTIONS ON ACCOUNT TO ROLE AI_PIPELINE_SVC;
+GRANT DATABASE ROLE SNOWFLAKE.AI_FUNCTIONS_USER TO ROLE AI_PIPELINE_SVC;
+-- @optional
+GRANT DATABASE ROLE SNOWFLAKE.CORTEX_AGENT_USER TO ROLE AI_CONSUMER;
+
+-- Model access (Section 3.3): the sandbox role gets every model
+GRANT APPLICATION ROLE SNOWFLAKE."CORTEX-MODEL-ROLE-ALL" TO ROLE AI_DEVELOPER;
+
+-- Account usage views, for the cost and audit queries
+GRANT DATABASE ROLE SNOWFLAKE.USAGE_VIEWER      TO ROLE AI_PLATFORM_ADMIN;
+GRANT DATABASE ROLE SNOWFLAKE.GOVERNANCE_VIEWER TO ROLE AI_PLATFORM_ADMIN;
+
+-- Alerts and tasks in the cost and action chapters
+GRANT EXECUTE ALERT ON ACCOUNT TO ROLE AI_PLATFORM_ADMIN;
+GRANT EXECUTE TASK  ON ACCOUNT TO ROLE AI_PLATFORM_ADMIN;
+
+-- ---------------------------------------------------------------------------
+-- 2. Warehouse and databases (Section 3.4)
+-- ---------------------------------------------------------------------------
+USE ROLE SYSADMIN;
+
+CREATE WAREHOUSE IF NOT EXISTS AI_WH
+  WAREHOUSE_SIZE = 'XSMALL'
+  AUTO_SUSPEND = 60
+  AUTO_RESUME = TRUE
+  INITIALLY_SUSPENDED = TRUE
+  COMMENT = 'Drives AI Functions, search refresh and agent SQL';
+
+CREATE DATABASE IF NOT EXISTS RETAIL_DB COMMENT = 'Meridian sample data for the Cortex AI & Agents labs';
+CREATE SCHEMA IF NOT EXISTS RETAIL_DB.BRONZE;
+CREATE SCHEMA IF NOT EXISTS RETAIL_DB.SILVER;
+CREATE SCHEMA IF NOT EXISTS RETAIL_DB.GOLD;
+
+CREATE DATABASE IF NOT EXISTS AI_DB COMMENT = 'Cortex search services, semantic views, agents and evaluation';
+CREATE SCHEMA IF NOT EXISTS AI_DB.CONFIG;
+CREATE SCHEMA IF NOT EXISTS AI_DB.SEARCH;
+CREATE SCHEMA IF NOT EXISTS AI_DB.SEMANTIC;
+CREATE SCHEMA IF NOT EXISTS AI_DB.AGENTS;
+CREATE SCHEMA IF NOT EXISTS AI_DB.EVAL;
+
+CREATE DATABASE IF NOT EXISTS SECURITY_DB COMMENT = 'Policies used in Chapters 16 and 17';
+CREATE SCHEMA IF NOT EXISTS SECURITY_DB.POLICIES;
+
+GRANT USAGE ON WAREHOUSE AI_WH TO ROLE AI_DEVELOPER;
+GRANT USAGE ON WAREHOUSE AI_WH TO ROLE AI_PIPELINE_SVC;
+GRANT USAGE ON WAREHOUSE AI_WH TO ROLE AI_CONSUMER;
+
+-- In the lab sandbox the developer role owns everything it builds.
+-- (In production, follow the narrower grants in Section 3.4.)
+GRANT USAGE ON DATABASE RETAIL_DB   TO ROLE AI_DEVELOPER;
+GRANT USAGE ON DATABASE AI_DB       TO ROLE AI_DEVELOPER;
+GRANT USAGE ON DATABASE SECURITY_DB TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA RETAIL_DB.BRONZE     TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA RETAIL_DB.SILVER     TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA RETAIL_DB.GOLD       TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA AI_DB.CONFIG         TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA AI_DB.SEARCH         TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA AI_DB.SEMANTIC       TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA AI_DB.AGENTS         TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA AI_DB.EVAL           TO ROLE AI_DEVELOPER;
+GRANT ALL ON SCHEMA SECURITY_DB.POLICIES TO ROLE AI_DEVELOPER;
+
+-- ---------------------------------------------------------------------------
+-- 3. Stages for files (Section 5.1). AI Functions need server-side encryption.
+-- ---------------------------------------------------------------------------
+USE ROLE AI_DEVELOPER;
+USE WAREHOUSE AI_WH;
+
+CREATE STAGE IF NOT EXISTS RETAIL_DB.BRONZE.POLICY_DOCS
+  DIRECTORY = (ENABLE = TRUE) ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
+CREATE STAGE IF NOT EXISTS RETAIL_DB.BRONZE.SUPPLIER_DOCS
+  DIRECTORY = (ENABLE = TRUE) ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
+CREATE STAGE IF NOT EXISTS RETAIL_DB.BRONZE.STORE_AUDIT_PHOTOS
+  DIRECTORY = (ENABLE = TRUE) ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
+CREATE STAGE IF NOT EXISTS RETAIL_DB.BRONZE.CALL_RECORDINGS
+  DIRECTORY = (ENABLE = TRUE) ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
+CREATE STAGE IF NOT EXISTS RETAIL_DB.BRONZE.LAB_DATA;
+
+CREATE FILE FORMAT IF NOT EXISTS RETAIL_DB.BRONZE.LAB_CSV
+  TYPE = CSV
+  SKIP_HEADER = 1
+  FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+  EMPTY_FIELD_AS_NULL = TRUE
+  ENCODING = 'UTF8';
+
+-- ---------------------------------------------------------------------------
+-- 4. Upload the sample files
+-- ---------------------------------------------------------------------------
+PUT 'file://{{DATA_DIR}}/*.csv' @RETAIL_DB.BRONZE.LAB_DATA AUTO_COMPRESS = TRUE OVERWRITE = TRUE;
+
+PUT 'file://{{DATA_DIR}}/docs/policies/returns/returns-policy-2026.pdf'        @RETAIL_DB.BRONZE.POLICY_DOCS/returns  AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+PUT 'file://{{DATA_DIR}}/docs/policies/warranty/warranty-appliances-2026.pdf'  @RETAIL_DB.BRONZE.POLICY_DOCS/warranty AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+PUT 'file://{{DATA_DIR}}/docs/policies/delivery/delivery-policy-2026.pdf'      @RETAIL_DB.BRONZE.POLICY_DOCS/delivery AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+PUT 'file://{{DATA_DIR}}/docs/supplier/invoices/acme/INV-2026-0912.pdf'        @RETAIL_DB.BRONZE.SUPPLIER_DOCS/invoices/acme       AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+PUT 'file://{{DATA_DIR}}/docs/supplier/invoices/coolair/CA-77812.pdf'          @RETAIL_DB.BRONZE.SUPPLIER_DOCS/invoices/coolair    AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+PUT 'file://{{DATA_DIR}}/docs/supplier/invoices/kitchenpro/KP-2026-118.pdf'    @RETAIL_DB.BRONZE.SUPPLIER_DOCS/invoices/kitchenpro AUTO_COMPRESS = FALSE OVERWRITE = TRUE;
+
+ALTER STAGE RETAIL_DB.BRONZE.POLICY_DOCS REFRESH;
+ALTER STAGE RETAIL_DB.BRONZE.SUPPLIER_DOCS REFRESH;
+
+-- ---------------------------------------------------------------------------
+-- 5. Tables and sample data
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE TABLE RETAIL_DB.BRONZE.REVIEWS_RAW (
+  review_id   NUMBER,
+  store_id    NUMBER,
+  product_id  NUMBER,
+  review_date DATE,
+  review_text STRING
+) ROW_TIMESTAMP = TRUE;   -- Chapter 4's pipeline reads METADATA$ROW_LAST_COMMIT_TIME
+-- days_ago becomes a real date, so "last 7 days" filters in the book find rows
+COPY INTO RETAIL_DB.BRONZE.REVIEWS_RAW
+  FROM (SELECT $1, $2, $3, DATEADD(day, -$4::INT, CURRENT_DATE), $5
+        FROM @RETAIL_DB.BRONZE.LAB_DATA/reviews_raw.csv.gz)
+  FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+ALTER TABLE RETAIL_DB.BRONZE.REVIEWS_RAW SET CHANGE_TRACKING = TRUE;
+
+CREATE OR REPLACE TABLE RETAIL_DB.GOLD.DIM_STORE (
+  store_id NUMBER, store_name STRING, region STRING, city STRING, country STRING);
+CREATE OR REPLACE TABLE RETAIL_DB.GOLD.DIM_PRODUCT (
+  product_id NUMBER, product_name STRING, category STRING,
+  list_price_inr NUMBER(12, 2), unit_cost_inr NUMBER(12, 2));
+CREATE OR REPLACE TABLE RETAIL_DB.GOLD.FACT_SALES_LINE (
+  sale_line_id NUMBER, sale_date DATE, store_id NUMBER, product_id NUMBER, quantity NUMBER,
+  line_amount_inr NUMBER(12, 2), discount_inr NUMBER(12, 2), tax_inr NUMBER(12, 2),
+  unit_cost_inr NUMBER(12, 2));
+CREATE OR REPLACE TABLE RETAIL_DB.GOLD.FACT_STOCK_DAILY (
+  snapshot_date DATE, store_id NUMBER, product_id NUMBER, quantity_on_hand NUMBER);
+CREATE OR REPLACE TABLE RETAIL_DB.GOLD.CUSTOMERS (
+  customer_id NUMBER, customer_name STRING, phone STRING, email STRING, home_store_id NUMBER);
+CREATE OR REPLACE TABLE RETAIL_DB.GOLD.ORDERS (
+  order_id STRING, customer_id NUMBER, status STRING, delivery_date DATE, item_count NUMBER,
+  return_eligible_until DATE);
+CREATE OR REPLACE TABLE RETAIL_DB.GOLD.OPEN_DEFECTS (
+  defect_id STRING, product_id NUMBER, defect_description STRING, opened_on DATE);
+
+COPY INTO RETAIL_DB.GOLD.DIM_STORE        FROM @RETAIL_DB.BRONZE.LAB_DATA/dim_store.csv.gz        FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO RETAIL_DB.GOLD.DIM_PRODUCT      FROM @RETAIL_DB.BRONZE.LAB_DATA/dim_product.csv.gz      FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO RETAIL_DB.GOLD.FACT_SALES_LINE  FROM @RETAIL_DB.BRONZE.LAB_DATA/fact_sales_line.csv.gz  FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO RETAIL_DB.GOLD.FACT_STOCK_DAILY FROM @RETAIL_DB.BRONZE.LAB_DATA/fact_stock_daily.csv.gz FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO RETAIL_DB.GOLD.CUSTOMERS        FROM @RETAIL_DB.BRONZE.LAB_DATA/customers.csv.gz        FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO RETAIL_DB.GOLD.ORDERS           FROM @RETAIL_DB.BRONZE.LAB_DATA/orders.csv.gz           FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO RETAIL_DB.GOLD.OPEN_DEFECTS     FROM @RETAIL_DB.BRONZE.LAB_DATA/open_defects.csv.gz     FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+
+-- Evaluation and configuration tables
+CREATE OR REPLACE TABLE AI_DB.EVAL.REVIEW_TOPIC_SAMPLE (review_id NUMBER, review_text STRING, true_topic STRING);
+CREATE OR REPLACE TABLE AI_DB.EVAL.REVIEW_ISSUES_LABELS_RAW (
+  label_id NUMBER, review_text STRING, expected_code STRING, reviewed_by STRING);
+CREATE OR REPLACE TABLE AI_DB.EVAL.POLICY_QUESTIONS (
+  question_id NUMBER, question_text STRING, expected_file STRING, expected_chunk_no NUMBER);
+CREATE OR REPLACE TABLE AI_DB.EVAL.SALES_AGENT_RESULTS (
+  run_id STRING, question_id NUMBER, question_type STRING, answer_correct BOOLEAN);
+CREATE OR REPLACE TABLE AI_DB.EVAL.QUESTION_TYPE_BARS (question_type STRING, bar NUMBER(4, 2));
+CREATE OR REPLACE TABLE AI_DB.SEARCH.PROMO_BRIEFS (promo_id STRING, promo_name STRING, brief_text STRING);
+CREATE OR REPLACE TABLE AI_DB.AGENTS.WAVE1_USERS (user_name STRING, role_name STRING);
+
+COPY INTO AI_DB.EVAL.REVIEW_TOPIC_SAMPLE      FROM @RETAIL_DB.BRONZE.LAB_DATA/review_topic_sample.csv.gz      FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO AI_DB.EVAL.REVIEW_ISSUES_LABELS_RAW FROM @RETAIL_DB.BRONZE.LAB_DATA/review_issues_labels_raw.csv.gz FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO AI_DB.EVAL.POLICY_QUESTIONS         FROM @RETAIL_DB.BRONZE.LAB_DATA/policy_questions.csv.gz         FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO AI_DB.EVAL.SALES_AGENT_RESULTS      FROM @RETAIL_DB.BRONZE.LAB_DATA/sales_agent_results.csv.gz      FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO AI_DB.EVAL.QUESTION_TYPE_BARS       FROM @RETAIL_DB.BRONZE.LAB_DATA/question_type_bars.csv.gz       FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO AI_DB.SEARCH.PROMO_BRIEFS           FROM @RETAIL_DB.BRONZE.LAB_DATA/promo_briefs.csv.gz             FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+COPY INTO AI_DB.AGENTS.WAVE1_USERS            FROM @RETAIL_DB.BRONZE.LAB_DATA/wave1_users.csv.gz              FILE_FORMAT = (FORMAT_NAME = 'RETAIL_DB.BRONZE.LAB_CSV');
+
+-- Model choices (Section 3.5), seeded with the models from labs/config.toml
+CREATE TABLE IF NOT EXISTS AI_DB.CONFIG.MODEL_CHOICE (
+  use_case      STRING  NOT NULL,
+  environment   STRING  NOT NULL,
+  model_name    STRING  NOT NULL,
+  approved_by   STRING,
+  approved_on   DATE,
+  eval_run_id   STRING,
+  PRIMARY KEY (use_case, environment)
+);
+MERGE INTO AI_DB.CONFIG.MODEL_CHOICE t
+USING (SELECT column1 AS use_case, column2 AS environment, column3 AS model_name
+       FROM VALUES ('review_issue', 'DEV',  '{{SMALL_MODEL}}'),
+                   ('review_issue', 'PROD', '{{SMALL_MODEL}}'),
+                   ('review_issue_strong', 'PROD', '{{MID_MODEL}}')) s
+ON t.use_case = s.use_case AND t.environment = s.environment
+WHEN MATCHED THEN UPDATE SET model_name = s.model_name
+WHEN NOT MATCHED THEN INSERT (use_case, environment, model_name, approved_by, approved_on)
+  VALUES (s.use_case, s.environment, s.model_name, 'lab setup', CURRENT_DATE());
+
+-- @check rows=1
+SELECT COUNT(*) AS reviews FROM RETAIL_DB.BRONZE.REVIEWS_RAW HAVING COUNT(*) = 40;
+-- @check rows=1
+SELECT COUNT(*) AS stores FROM RETAIL_DB.GOLD.DIM_STORE HAVING COUNT(*) = 12;
+-- @check rows=3
+LIST @RETAIL_DB.BRONZE.POLICY_DOCS;

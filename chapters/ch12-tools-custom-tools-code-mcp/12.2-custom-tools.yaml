@@ -1,0 +1,27 @@
+# Snowflake Cortex AI & Agents (Jan 2027 Edition) · Chapter 12 · Section 12.2 Custom tools
+# Listing as printed in the book. See ERRATA.md for any corrections.
+
+tools:
+  - tool_spec:
+      type: "generic"
+      name: "OrderLookup"
+      description: >
+        Looks up one customer order by order number and returns status,
+        items, delivery date and return eligibility. Use when staff give
+        an order number.
+      input_schema:
+        type: object
+        properties:
+          order_number:
+            type: string
+            description: "Meridian order number, for example MR-2026-0012345"
+        required: [order_number]
+
+tool_resources:
+  OrderLookup:
+    type: "procedure"
+    identifier: "AI_DB.AGENTS.LOOKUP_ORDER"
+    execution_environment:
+      type: "warehouse"
+      warehouse: "AI_WH"
+      query_timeout: 30

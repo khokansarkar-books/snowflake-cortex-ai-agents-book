@@ -1,0 +1,14 @@
+# Snowflake Cortex AI & Agents (Jan 2027 Edition) · Appendix B · B.5 Agent evaluation configuration
+# Listing as printed in the book. See ERRATA.md for any corrections.
+
+agent_params:
+  agent_version: "<CANDIDATE alias or VERSION$N>"
+metrics:
+  - name: "answer_correctness"
+    version: "v3"
+  - name: "logical_consistency"
+    version: "v3"
+  - name: "tool_selection_accuracy"
+    version: "v3"
+  - name: "tool_execution_accuracy"
+    version: "v3"

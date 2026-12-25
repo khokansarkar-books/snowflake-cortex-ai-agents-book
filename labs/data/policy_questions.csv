@@ -1,0 +1,5 @@
+question_id,question_text,expected_file,expected_chunk_no
+1,Can a customer return a TV that arrived with a cracked screen?,returns/returns-policy-2026.pdf,0
+2,How many days does a customer have to return apparel?,returns/returns-policy-2026.pdf,0
+3,Is the refrigerator compressor covered by warranty?,warranty/warranty-appliances-2026.pdf,0
+4,What happens if delivery is late?,delivery/delivery-policy-2026.pdf,0

@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8
+sqlglot>=25
+PyYAML>=6
+reportlab>=4   # only to regenerate the sample PDFs

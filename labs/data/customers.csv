@@ -1,0 +1,21 @@
+customer_id,customer_name,phone,email,home_store_id
+9001,Aarav Iyer,+91-90000-10000,aarav.iyer@example.com,322
+9002,Diya Menon,+91-90000-10037,diya.menon@example.com,219
+9003,Kabir Nair,+91-90000-10074,kabir.nair@example.com,131
+9004,Ananya Menon,+91-90000-10111,ananya.menon@example.com,311
+9005,Rohan Joshi,+91-90000-10148,rohan.joshi@example.com,305
+9006,Ishita Patel,+91-90000-10185,ishita.patel@example.com,108
+9007,Vikram Banerjee,+91-90000-10222,vikram.banerjee@example.com,131
+9008,Sneha Sharma,+91-90000-10259,sneha.sharma@example.com,126
+9009,Arjun Banerjee,+91-90000-10296,arjun.banerjee@example.com,212
+9010,Priya Nair,+91-90000-10333,priya.nair@example.com,131
+9011,Rahul Iyer,+91-90000-10370,rahul.iyer@example.com,219
+9012,Neha Menon,+91-90000-10407,neha.menon@example.com,219
+9013,Karan Patel,+91-90000-10444,karan.patel@example.com,212
+9014,Pooja Das,+91-90000-10481,pooja.das@example.com,118
+9015,Aditya Joshi,+91-90000-10518,aditya.joshi@example.com,108
+9016,Meera Banerjee,+91-90000-10555,meera.banerjee@example.com,311
+9017,Sanjay Patel,+91-90000-10592,sanjay.patel@example.com,204
+9018,Kavya Gupta,+91-90000-10629,kavya.gupta@example.com,219
+9019,Nikhil Nair,+91-90000-10666,nikhil.nair@example.com,131
+9020,Riya Reddy,+91-90000-10703,riya.reddy@example.com,204

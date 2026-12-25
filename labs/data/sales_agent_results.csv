@@ -1,0 +1,51 @@
+run_id,question_id,question_type,answer_correct
+run-2026-12-20,1,simple metric,True
+run-2026-12-20,2,simple metric,True
+run-2026-12-20,3,simple metric,True
+run-2026-12-20,4,simple metric,True
+run-2026-12-20,5,simple metric,True
+run-2026-12-20,6,simple metric,True
+run-2026-12-20,7,simple metric,True
+run-2026-12-20,8,simple metric,True
+run-2026-12-20,9,simple metric,True
+run-2026-12-20,10,simple metric,True
+run-2026-12-20,11,simple metric,True
+run-2026-12-20,12,simple metric,True
+run-2026-12-20,13,simple metric,True
+run-2026-12-20,14,simple metric,True
+run-2026-12-20,15,simple metric,True
+run-2026-12-20,16,simple metric,True
+run-2026-12-20,17,simple metric,True
+run-2026-12-20,18,simple metric,True
+run-2026-12-20,19,simple metric,True
+run-2026-12-20,20,simple metric,False
+run-2026-12-20,21,ranking,True
+run-2026-12-20,22,ranking,True
+run-2026-12-20,23,ranking,True
+run-2026-12-20,24,ranking,True
+run-2026-12-20,25,ranking,True
+run-2026-12-20,26,ranking,True
+run-2026-12-20,27,ranking,True
+run-2026-12-20,28,ranking,True
+run-2026-12-20,29,ranking,True
+run-2026-12-20,30,ranking,True
+run-2026-12-20,31,comparison,True
+run-2026-12-20,32,comparison,True
+run-2026-12-20,33,comparison,True
+run-2026-12-20,34,comparison,True
+run-2026-12-20,35,comparison,True
+run-2026-12-20,36,comparison,True
+run-2026-12-20,37,comparison,True
+run-2026-12-20,38,comparison,True
+run-2026-12-20,39,comparison,True
+run-2026-12-20,40,comparison,False
+run-2026-12-20,41,trend,True
+run-2026-12-20,42,trend,True
+run-2026-12-20,43,trend,True
+run-2026-12-20,44,trend,True
+run-2026-12-20,45,trend,True
+run-2026-12-20,46,trend,True
+run-2026-12-20,47,trend,True
+run-2026-12-20,48,trend,False
+run-2026-12-20,49,trend,False
+run-2026-12-20,50,trend,False

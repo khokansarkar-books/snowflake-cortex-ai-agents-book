@@ -1,0 +1,5 @@
+question_type,bar
+simple metric,0.95
+ranking,0.95
+comparison,0.85
+trend,0.85

@@ -1,0 +1,21 @@
+label_id,review_text,expected_code,reviewed_by
+1,The TV arrived with a cracked screen.,DEF,meera.iyer
+2,Received a red kurta instead of the indigo one I ordered.,WRG,meera.iyer
+3,Water purifier came without the wall mounting kit.,MSP,meera.iyer
+4,Jeans are too tight even in my usual size.,FIT,arjun.mehta
+5,Delivery was four days late.,LTD,arjun.mehta
+6,Very happy with the picture quality.,NONE,arjun.mehta
+7,Sole started peeling after two weeks.,DEF,meera.iyer
+8,Gift box was missing two packets.,MSP,meera.iyer
+9,"Sandals size chart is wrong, needed one size up.",FIT,arjun.mehta
+10,Saree took ten days instead of three.,LTD,arjun.mehta
+11,Remote control missing from the TV box.,MSP,meera.iyer
+12,Got the 43-inch model but I ordered the 55-inch.,WRG,meera.iyer
+13,Zip broke on the third day.,DEF,arjun.mehta
+14,Good grip and comfortable.,NONE,arjun.mehta
+15,Washing machine drum bangs during spin.,DEF,meera.iyer
+16,Shirt sleeves are too short for the size.,FIT,meera.iyer
+17,Parcel came a week after the promised date.,LTD,arjun.mehta
+18,Tea is fresh and strong.,NONE,arjun.mehta
+19,Mixer jar lid does not lock.,DEF,
+20,Bedsheet colour faded after one wash.,DEF,

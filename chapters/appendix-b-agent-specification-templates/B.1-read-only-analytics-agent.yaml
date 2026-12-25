@@ -1,0 +1,33 @@
+# Snowflake Cortex AI & Agents (Jan 2027 Edition) · Appendix B · B.1 Read-only analytics agent
+# Listing as printed in the book. See ERRATA.md for any corrections.
+
+models:
+  orchestration: auto
+
+orchestration:
+  budget:
+    seconds: 60
+    tokens: 32000
+
+instructions:
+  response: >
+    Lead with the number. State the period, currency and any filter used.
+    If the question is ambiguous, state the assumption you made.
+  orchestration: >
+    Use <DataTool> for any question about <domain> numbers.
+    For why-questions, compare with the same period last year and break the
+    change down by <main dimension> before answering.
+  sample_questions:
+    - question: "<most common question 1>"
+    - question: "<most common question 2>"
+
+tools:
+  - tool_spec:
+      type: "cortex_analyst_text_to_sql"
+      name: "<DataTool>"
+      description: >
+        <Metrics> by <dimensions> for <scope>. Use for any question about numbers.
+
+tool_resources:
+  <DataTool>:
+    semantic_view: "<DB>.<SCHEMA>.<SEMANTIC_VIEW>"

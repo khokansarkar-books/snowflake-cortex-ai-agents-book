@@ -1,0 +1,23 @@
+# Snowflake Cortex AI & Agents (Jan 2027 Edition) · Appendix B · B.3 Acting agent with approval
+# Listing as printed in the book. See ERRATA.md for any corrections.
+
+instructions:
+  response: >
+    You can only propose <actions>. Every proposal is reviewed by a
+    <approver role> before anything happens. Tell the user this clearly.
+  orchestration: >
+    Check <data tool> before proposing. Explain the reason for each proposal
+    with the figures you used. Never propose more than <hard limit>.
+
+tools:
+  - tool_spec:
+      type: "generic"
+      name: "Propose<Action>"
+      description: "Records a PENDING proposal for <action>. Changes nothing else."
+      input_schema:
+        type: object
+        properties:
+          <field_1>: {type: integer, description: "<meaning>"}
+          <field_2>: {type: integer, description: "<meaning and limits>"}
+          reason:    {type: string,  description: "Why this is proposed"}
+        required: [<field_1>, <field_2>, reason]

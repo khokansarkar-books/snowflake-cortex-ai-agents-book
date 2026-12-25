@@ -1,0 +1,10 @@
+# Snowflake Cortex AI & Agents (Jan 2027 Edition) · Chapter 18 · Section 18.2 Pin everything that should not move
+# Listing as printed in the book. See ERRATA.md for any corrections.
+
+agent_params:
+  agent_version: "CANDIDATE"        # alias pointing at the version under test
+metrics:
+  - name: "answer_correctness"
+    version: "v3"
+  - name: "tool_selection_accuracy"
+    version: "v3"

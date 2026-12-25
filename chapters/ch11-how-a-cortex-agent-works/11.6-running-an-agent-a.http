@@ -1,0 +1,4 @@
+# Snowflake Cortex AI & Agents (Jan 2027 Edition) · Chapter 11 · Section 11.6 Running an agent
+# Listing as printed in the book. See ERRATA.md for any corrections.
+
+POST /api/v2/databases/AI_DB/schemas/AGENTS/agents/SALES_AGENT:run

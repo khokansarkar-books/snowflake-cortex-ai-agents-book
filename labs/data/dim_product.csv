@@ -1,0 +1,27 @@
+product_id,product_name,category,list_price_inr,unit_cost_inr
+5001,Aurora 43-inch 4K Smart TV,Electronics,27990,21500
+5002,Aurora 55-inch 4K Smart TV,Electronics,41990,33200
+5003,PulseBeat Wireless Earbuds,Electronics,2499,1350
+5004,PulseBeat Bluetooth Speaker,Electronics,3499,2100
+5005,Nimbus 10000 mAh Power Bank,Electronics,1299,720
+5101,FrostLine 260 L Refrigerator,Home Appliances,26490,20800
+5102,FrostLine 340 L Refrigerator,Home Appliances,36990,29400
+5103,AquaPure RO Water Purifier,Home Appliances,13990,9900
+5104,BreezeMax 1.5 Ton Split AC,Home Appliances,38990,31000
+5105,SpinWell 7 kg Washing Machine,Home Appliances,21990,16900
+5201,"Cotton Kurta, Indigo",Apparel,1299,520
+5202,"Linen Shirt, White",Apparel,1799,760
+5203,"Denim Jeans, Slim Fit",Apparel,2199,980
+5204,"Silk Saree, Banarasi",Apparel,6999,3600
+5205,"Winter Jacket, Quilted",Apparel,3499,1650
+5301,TrailRun Sports Shoes,Footwear,3299,1700
+5302,Leather Formal Shoes,Footwear,3999,2050
+5303,Comfort Slip-on Sandals,Footwear,899,380
+5401,Basmati Rice 5 kg,Grocery,749,590
+5402,Cold-Pressed Groundnut Oil 1 L,Grocery,289,215
+5403,Assam Tea 500 g,Grocery,349,240
+5404,Diwali Dry Fruit Gift Box,Grocery,1499,980
+5501,"Non-stick Cookware Set, 5 piece",Home & Kitchen,3999,2300
+5502,Steel Pressure Cooker 5 L,Home & Kitchen,2499,1520
+5503,Mixer Grinder 750 W,Home & Kitchen,4299,2950
+5504,"Cotton Bedsheet Set, Double",Home & Kitchen,1599,760
