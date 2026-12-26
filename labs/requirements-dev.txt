@@ -2,4 +2,5 @@
 pytest>=8
 sqlglot>=25
 PyYAML>=6
+pypdf>=4
 reportlab>=4   # only to regenerate the sample PDFs

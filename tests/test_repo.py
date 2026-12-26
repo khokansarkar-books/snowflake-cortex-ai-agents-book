@@ -324,8 +324,14 @@ def test_sample_data_is_reproducible(tmp_path, monkeypatch):
     gen.main()
     for p in DATA.glob("*.csv"):
         assert (tmp_path / p.name).read_bytes() == p.read_bytes(), p.name
+    # PDF bytes vary between reportlab versions, so compare the text on each page
+    from pypdf import PdfReader
+
+    def pages(path):
+        return [page.extract_text() for page in PdfReader(path).pages]
+
     for p in (DATA / "docs").rglob("*.pdf"):
-        assert (tmp_path / "docs" / p.relative_to(DATA / "docs")).read_bytes() == p.read_bytes(), p.name
+        assert pages(tmp_path / "docs" / p.relative_to(DATA / "docs")) == pages(p), p.name
 
 
 @pytest.mark.parametrize("path", sorted(LABS.rglob("*.py")), ids=lambda p: p.name)
