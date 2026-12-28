@@ -6,11 +6,13 @@ The files in [`chapters/`](chapters/) always match the printed book. Corrections
 
 ## Corrections to printed listings
 
+Items 1, 2 and 13 were fixed in the book's files on 27 December 2026, and `chapters/` now matches the corrected text. If your copy shows the old code, use the labs or the fix below.
+
 | # | Where | Problem | What the labs do |
 | --- | --- | --- | --- |
-| 1 | Section 4.5, the incremental AI pipeline | The dynamic table uses `CURRENT_TIMESTAMP() AS enriched_at` in its SELECT list with `REFRESH_MODE = INCREMENTAL`. Snowflake allows `CURRENT_TIMESTAMP` in an incremental dynamic table only inside WHERE, HAVING or QUALIFY, so the CREATE fails. | `ch04` uses `r.METADATA$ROW_LAST_COMMIT_TIME AS enriched_at` (the time the review row was committed), and setup creates `REVIEWS_RAW` with `ROW_TIMESTAMP = TRUE`, which that column needs. |
-| 2 | Section 4.4 and Example 7.2 | Both filter on `sentiment_label = 'negative'`, but the dynamic table in Section 4.5 has no `sentiment_label` column. Its `sentiment` column holds `AI_SENTIMENT`'s whole result object. | `ch04` adds `sentiment:categories[0]:sentiment::STRING AS sentiment_label`. The first category is always `overall`. |
-| 13 | Section 2.4, model RBAC | The first grant goes `TO ROLE AI_DEV`. The book never creates that role; Chapter 3's developer role is `AI_DEVELOPER`. | Read it as `AI_DEVELOPER`. `ch02` grants the configured model to `AI_PIPELINE_SVC`, as Section 3.3 does. |
+| 1 | Section 4.5, the incremental AI pipeline (fixed in the book, 27 Dec 2026) | The dynamic table uses `CURRENT_TIMESTAMP() AS enriched_at` in its SELECT list with `REFRESH_MODE = INCREMENTAL`. Snowflake allows `CURRENT_TIMESTAMP` in an incremental dynamic table only inside WHERE, HAVING or QUALIFY, so the CREATE fails. | `ch04` uses `r.METADATA$ROW_LAST_COMMIT_TIME AS enriched_at` (the time the review row was committed), and setup creates `REVIEWS_RAW` with `ROW_TIMESTAMP = TRUE`, which that column needs. |
+| 2 | Section 4.4 and Example 7.2 (fixed in Section 4.5, 27 Dec 2026) | Both filter on `sentiment_label = 'negative'`, but the dynamic table in Section 4.5 has no `sentiment_label` column. Its `sentiment` column holds `AI_SENTIMENT`'s whole result object. | `ch04` adds `sentiment:categories[0]:sentiment::STRING AS sentiment_label`. The first category is always `overall`. |
+| 13 | Section 2.4, model RBAC (fixed in the book, 27 Dec 2026) | The first grant goes `TO ROLE AI_DEV`. The book never creates that role; Chapter 3's developer role is `AI_DEVELOPER`. | Read it as `AI_DEVELOPER`. `ch02` grants the configured model to `AI_PIPELINE_SVC`, as Section 3.3 does. |
 
 ## Pieces the labs add
 

@@ -16,7 +16,8 @@ SELECT
     ['delivery', 'product quality', 'price', 'store experience', 'returns and refunds', 'other']
   ):labels[0]::STRING                                    AS topic,
   AI_SENTIMENT(r.review_text)                            AS sentiment,
+  sentiment:categories[0]:sentiment::STRING              AS sentiment_label,
   AI_TRANSLATE(r.review_text, '', 'en')                  AS review_text_en,
   'ai_classify+ai_sentiment+ai_translate'                AS ai_method,
-  CURRENT_TIMESTAMP()                                    AS enriched_at
+  r.METADATA$ROW_LAST_COMMIT_TIME                        AS enriched_at
 FROM RETAIL_DB.BRONZE.REVIEWS_RAW r;
