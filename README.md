@@ -92,6 +92,12 @@ If you ran with `--admin`, also undo what you changed: grant Cortex back to `PUB
   <a href="https://www.amazon.com/dp/B0HVVBLHHT"><b>Paperback</b></a>
 </p>
 
+## Enjoying the book?
+
+If this book or its code helped you, please consider leaving a short, honest review on Amazon. Reviews help other engineers find the book and help keep the series up to date.
+
+**[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0H3QMHLD4)** · ⭐ Star this repository on GitHub
+
 ## Also in The Snowflake Data and AI Engineering series
 
 - **Snowflake for Data Engineers** — [Kindle](https://www.amazon.com/dp/B0HSCW2N4N) · [Paperback](https://www.amazon.com/dp/B0HSLN3RTG)
