@@ -98,6 +98,10 @@ If this book or its code helped you, please consider leaving a short, honest rev
 
 **[Write a review on Amazon](https://www.amazon.com/review/create-review?asin=B0H3QMHLD4)** · ⭐ Star this repository on GitHub
 
+## On the website
+
+- [Posts from this book](https://khokansarkar-books.github.io/books/snowflake-cortex-ai-agents/#posts): short, practical fixes for real problems
+
 ## Also in The Snowflake Data and AI Engineering series
 
 - **Snowflake for Data Engineers** — [Kindle](https://www.amazon.com/dp/B0HSCW2N4N) · [Paperback](https://www.amazon.com/dp/B0HSLN3RTG)
